@@ -1,0 +1,338 @@
+:root {
+    --bg-color: #f7f9fc;
+    --primary-red: #ff6b6b;
+    --primary-green: #4ecdc4;
+    --gold: #ffe66d;
+    --dark-text: #2c3e50;
+    --white: #ffffff;
+    --font-heading: 'Mountains of Christmas', cursive;
+    --font-body: 'Quicksand', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    /* Festive deep gradient */
+    background: linear-gradient(to bottom, #dbe6f6, #c5d9f1);
+    /* Soft wintry background */
+    background-color: #deecfc;
+    font-family: var(--font-body);
+    color: var(--dark-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Snowflake Animation */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    font-size: 1.5rem;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh);
+    }
+}
+
+header {
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    z-index: 10;
+}
+
+h1 {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    color: var(--primary-red);
+    text-shadow: 2px 2px 0px white;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Grid Layout */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem;
+    width: 90%;
+    max-width: 800px;
+    z-index: 10;
+    margin-bottom: 3rem;
+}
+
+.bonus-container {
+    margin-bottom: 2rem;
+    z-index: 10;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    border: 3px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card.locked {
+    background-color: #e0e0e0;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+}
+
+.card.unlocked {
+    background-color: white;
+    border-color: var(--primary-green);
+}
+
+.card.opened {
+    background-color: #f0f0f0;
+    opacity: 0.8;
+}
+
+.card.bonus-card {
+    background: linear-gradient(45deg, var(--gold), #ffde59);
+    width: 200px;
+    height: 100px;
+    border: none;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.day-number {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--primary-red);
+}
+
+.day-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+.locked-icon {
+    font-size: 1.5rem;
+    color: #999;
+}
+
+/* Day 9 (New Year) Special Styling */
+#day-9 {
+    grid-column: 1 / -1;
+    /* Span entire width */
+    background: linear-gradient(135deg, #2c3e50, #4ca1af);
+    /* Deep Elegant Blue/Silver */
+    background: linear-gradient(to right, #8e44ad, #c0392b);
+    /* Or festive purple/red? Let's go Gold/Black for New Year */
+    background: linear-gradient(135deg, #DAA520, #FFD700, #F0E68C);
+    /* Gold gradient */
+    color: #fff;
+    border: 2px solid #fff;
+    width: 60%;
+    /* Don't make it too wide */
+    margin: 0 auto;
+    /* Center it */
+}
+
+#day-9 .day-number,
+#day-9 .day-label,
+#day-9 .countdown-text {
+    color: #5d4037;
+    /* Darker text for contrast on gold */
+    text-shadow: none;
+}
+
+#day-9.locked {
+    filter: none;
+    /* Don't gray out the gold */
+    opacity: 0.9;
+    background: repeating-linear-gradient(45deg,
+            #cfc09f,
+            #cfc09f 10px,
+            #b8a57e 10px,
+            #b8a57e 20px);
+    /* Metallic locked look */
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    border: 4px solid var(--primary-red);
+
+    /* Scroll support */
+    max-height: 85vh;
+    /* Keep it within viewport */
+    overflow-y: auto;
+    /* Scroll if too long */
+    scrollbar-width: thin;
+    /* Firefox */
+    scrollbar-color: var(--primary-red) #f0f0f0;
+}
+
+/* Custom scrollbar for Webkit */
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background-color: var(--primary-red);
+    border-radius: 10px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close-btn:hover {
+    color: var(--primary-red);
+}
+
+#modal-decor {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+#modal-title {
+    font-family: var(--font-heading);
+    color: var(--primary-red);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+#modal-message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.modal-action-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: var(--primary-red);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.modal-action-btn:hover {
+    background-color: #ff4757;
+}
+
+/* Countdown in card */
+.countdown-text {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
