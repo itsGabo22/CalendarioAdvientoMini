@@ -8,7 +8,7 @@ const adventData = [
         title: "Día 1: Primer Regalito",
         message: "Mi Gabi hermosa preciosa bonita, amor de mi vida y luz de mi ser. Este es el primer regalito para ti en este día, es un pequeño pin que espero que te guste mucho. Una vez me dijiste que te gustaba mientras los mirabamos lol. Te amo decembrinamente. ABRE EL BONUS TAMBIÉN",
         link: "", // No button link needed if we have embed
-        embedCode: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/76Y2eNso8rROudcpUZCvM0?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
+        embedCode: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2upHYVNdcEuk7pnTPsPfDN?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
         icon: "🎄",
         linkText: ""
     },
@@ -27,7 +27,7 @@ const adventData = [
         title: "Día 3: Recordatorio de tu infinita belleza",
         message: "¿Sabías que me encantas? Solo quería recordártelo hoy, pero quiero que sepas que siempre mientras esté vivo lo haré, mi preciosita. ❤️",
         link: "", // No button link needed if we have embed
-        embedCode: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7fHKlB3hJx29EkZLGu1ACU?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
+        embedCode: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2BWao7MNRld2ucMxswvxaU?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
         icon: "🥰",
         linkText: ""
     },
@@ -36,7 +36,8 @@ const adventData = [
         dateStr: "2025-12-27",
         title: "Día 4: Una Sonrisa",
         message: "Un video MUY bueno, pero tambien muy random quizás jojojo, que me dió muchísima risa, espero que a ti tambien, te amo mucho, disfrutalo mientras comes Takis",
-        link: "https://youtu.be/gcORebuL2v4?si=L-wbKqQc8SpsQjcx",
+        link: "", // No button link needed if we have embed
+        embedCode: '<iframe width="560" height="315" src="https://www.youtube.com/embed/gcORebuL2v4?si=2FAP7GugKo3yyIiy&amp;start=472" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
         icon: "🔥",
         linkText: "Ver Video exótico"
     },
@@ -57,7 +58,7 @@ const adventData = [
         link: "", // No button link needed if we have embed
         embedCode: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5rGphVLnbPdyBQ5X3rjb2X?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>',
         icon: "✨",
-        linkText: "Nuestra primer canción ..."
+        linkText: "Nuestra primera canción ..."
     },
     {
         day: 7,
@@ -94,7 +95,8 @@ const adventData = [
 const bonusData = {
     title: "🎁 BONUS 🎁",
     message: "Esta es un muy pequeño detalle y es una pequeña invitación a un café o a una cena, cuando quieras, puede ser hoy mismo porque te amo",
-    link: "https://www.instagram.com/reel/DSiDGfRiFJ-/?igsh=MXVuNWxtcnEyYmZyNg==",
+    link: "", // No button link needed if we have embed
+    embedCode: '<iframe width="560" height="315" src="https://www.youtube.com/embed/1S4WRaSyfZM?si=iMJ7GH3OdW8tyUaz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
     icon: "💝",
     linkText: "Video navideño"
 };
